@@ -44,6 +44,8 @@ rb.linearVelocity = Vector2.up * moveSpeed; // Điều khiển velocity
 - **Flap Mechanism**: Khi nhấn input, bird được đẩy lên bởi force
 - **Gravity**: Sử dụng Dynamic Rigidbody để bird tự rơi xuống
 - **Stop Mechanism**: Fire action để dừng bird (Kinematic mode)
+- **Game State Management**: `birdAlive` flag để kiểm soát input
+- **Collision Detection**: `OnCollisionEnter2D` để xử lý va chạm
 
 #### Pipe System
 **PipeSpawnScript.cs** - Sinh chướng ngại vật:
@@ -70,9 +72,21 @@ public void IncrementScore(int amount = 1)
     playerScore += amount;
     RenderScore();
 }
+
+public void RestartGame()
+{
+    SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+}
+
+public void GameOver()
+{
+    gameOverScreen.SetActive(true);
+}
 ```
 - UI Text integration để hiển thị score
 - Context Menu để test trong Editor: `[ContextMenu("Increment Score")]`
+- Game Over screen management
+- Scene restart functionality với `SceneManager.LoadScene()`
 
 **MiddlePipeScript.cs** - Trigger scoring:
 ```csharp
@@ -148,12 +162,56 @@ Time.deltaTime // Đảm bảo movement nhất quán ở mọi framerate
 6. **UI Programming**: Text components, score display
 7. **Object Management**: Instantiation, destruction, finding objects
 8. **Debugging**: Log statements, testing methods
+9. **Scene Management**: Loading/reloading scenes, game state control
+10. **Game Over Logic**: Collision detection và state management
+
+## Assets Structure
+
+### Scripts (.cs files)
+- `BirdScript.cs`: Player control, input handling, collision detection
+- `LogicScript.cs`: Score management, game over/restart logic
+- `PipeSpawnScript.cs`: Procedural pipe generation với timer
+- `PipeMoveScript.cs`: Object movement và cleanup
+- `MiddlePipeScript.cs`: Score trigger detection
+
+### Art Assets
+- `unitytut-birdbody.png`: Bird sprite chính
+- `unitytut-birdwingup.png`, `unitytut-birdwingdown.png`: Animation frames
+- `unitytut-pipe.png`: Pipe obstacle sprite
+- `unitytut-cloud.png`: Background element
+
+### Prefabs
+- `Pipe.prefab`: Reusable pipe obstacle với colliders
+
+### Input Actions
+- `PlayerActions.inputactions`: Unity Input System configuration
+
+## Game Features Implemented
+
+### Core Gameplay
+- ✅ Bird flying với gravity simulation
+- ✅ Flap input control
+- ✅ Pipe obstacles với random heights
+- ✅ Collision detection
+- ✅ Score system
+- ✅ Game Over screen
+- ✅ Restart functionality
+
+### Technical Features
+- ✅ Object spawning/destruction
+- ✅ Timer-based mechanics
+- ✅ Input System integration
+- ✅ Layer-based collision
+- ✅ Scene management
+- ✅ UI integration
 
 ## Cải tiến có thể thực hiện
 
 1. **Object Pooling**: Thay vì Destroy/Instantiate liên tục
-2. **Game States**: Menu, Playing, Game Over states
+2. **Animation System**: Bird wing flapping animations
 3. **Audio System**: Sound effects và background music
-4. **Animation**: Bird wing flapping, pipe animations
-5. **Particle Effects**: Death effects, score effects
-6. **Save System**: High score persistence
+4. **Particle Effects**: Death effects, score effects
+5. **Save System**: High score persistence
+6. **Menu System**: Main menu, settings menu
+7. **Mobile Controls**: Touch input support
+8. **Visual Polish**: Parallax scrolling backgrounds
